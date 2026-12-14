@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public Booking data with Python or curl. You can search hotels and stays by destination and read a property's details, guest reviews, and room prices. You need one EveryInfra API key. You do not need a Booking account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $1.39 per 1,000 calls (about $0.0014 per call). Failed calls and empty results are not charged. The EveryInfra Booking API has 4 capabilities, all listed on the platform page: <https://everyinfra.com/en/booking-api?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+This repo reads public Booking data with Python or curl. You can search hotels and stays by destination and read a property's details, guest reviews, and room prices. You need one EveryInfra API key. You do not need a Booking account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $1.39 per 1,000 calls (about $0.0014 per call). Failed calls and empty results are not charged. The EveryInfra Booking API has 4 capabilities, all listed on the platform page: <https://everyinfra.com/en/booking-api?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -21,7 +21,7 @@ python main.py prices "<hotel url>" --out prices.csv
 
 - For `hotel`, `reviews` and `prices`, pass one property's /hotel/ page link. The `url` from a `search` result works; a destination search page does not.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -59,7 +59,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=en_mcp>
 
 ### Price
 
@@ -71,7 +71,7 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 | `prices` | $1.39 |
 
 - Billing is per call, about $0.0014 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -99,7 +99,7 @@ These are the fields that the 4 capabilities returned in our test. Each meaning 
 | `facilities` | Facility and service names, in the order of the page's groups; absent when there are none. |
 | `breakfast` | Breakfast note (included, not included or extra). |
 
-All parameters and fields: <https://everyinfra.com/en/booking-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+All parameters and fields: <https://everyinfra.com/en/booking-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=en_fields_search>
 
 #### `profile` (profile or object details)
 
@@ -122,7 +122,7 @@ All parameters and fields: <https://everyinfra.com/en/booking-api/search?utm_sou
 | `image_urls` | Array of image links in the platform's display order; absent when there are no images. |
 | `facilities` | Facility and service names, in the order of the page's groups; absent when there are none. |
 
-All parameters and fields: <https://everyinfra.com/en/booking-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+All parameters and fields: <https://everyinfra.com/en/booking-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=en_fields_profile>
 
 #### `reviews` (reviews)
 
@@ -141,7 +141,7 @@ All parameters and fields: <https://everyinfra.com/en/booking-api/profile?utm_so
 | `owner_response` | The business's public reply to this review: text, author_name and posted_at; absent when there is no reply. |
 | `text_negative` | The negative part of the review. |
 
-All parameters and fields: <https://everyinfra.com/en/booking-api/reviews?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+All parameters and fields: <https://everyinfra.com/en/booking-api/reviews?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=en_fields_reviews>
 
 #### `prices` (prices)
 
@@ -167,7 +167,7 @@ All parameters and fields: <https://everyinfra.com/en/booking-api/reviews?utm_so
 | `meal_plan` | Meal plan (breakfast included, half board, full board and so on). |
 | `is_refundable` | Whether it can be cancelled for free. |
 
-All parameters and fields: <https://everyinfra.com/en/booking-api/prices?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+All parameters and fields: <https://everyinfra.com/en/booking-api/prices?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=en_fields_prices>
 
 ### FAQ
 
@@ -177,11 +177,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=en_faq>
 
 **Can I connect the Booking API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=en_faq>.
 
 **What legal points apply when I use Booking data?**
 
@@ -196,7 +196,7 @@ The EveryInfra Booking API has 4 capabilities:
 - reviews
 - prices
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/booking-api?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/booking-api?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=en_faq>
 
 ### Tested
 
@@ -211,7 +211,7 @@ Before release, we ran the 4 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 Booking 公开数据：按目的地搜酒店和住宿，读住宿资料、住客点评和房型价格。只需一把 EveryInfra API Key，不用 Booking 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $1.39（每次约 $0.0014），失败和空结果不收费。Booking 共 4 个能力：<https://everyinfra.com/booking-api?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+本仓库用 Python 或 curl 读 Booking 公开数据：按目的地搜酒店和住宿，读住宿资料、住客点评和房型价格。只需一把 EveryInfra API Key，不用 Booking 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $1.39（每次约 $0.0014），失败和空结果不收费。Booking 共 4 个能力：<https://everyinfra.com/booking-api?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -228,7 +228,7 @@ python main.py prices "<酒店链接>" --out prices.csv
 
 - `hotel`、`reviews`、`prices` 传单个住宿的 /hotel/ 页面链接，可用 `search` 结果里的 `url`；不要传目的地搜索页。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -266,7 +266,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -278,7 +278,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | 价格与房型 | `prices` | $1.39 |
 
 - 按调用次数计费，每次约 $0.0014；失败、空结果、参数错误和鉴权失败都不收费。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -306,7 +306,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `facilities` | 设施与服务名称列表，按页面分组顺序展开；没有时不出现这个字段。 |
 | `breakfast` | 早餐说明（含/不含/需加购）。 |
 
-完整参数和字段：<https://everyinfra.com/booking-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+完整参数和字段：<https://everyinfra.com/booking-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=zh_fields_search>
 
 #### `profile`（主页或对象详情）
 
@@ -329,7 +329,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `image_urls` | 图片链接数组，按平台展示顺序；没有图片时不出现这个字段。 |
 | `facilities` | 设施与服务名称列表，按页面分组顺序展开；没有时不出现这个字段。 |
 
-完整参数和字段：<https://everyinfra.com/booking-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+完整参数和字段：<https://everyinfra.com/booking-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=zh_fields_profile>
 
 #### `reviews`（评价）
 
@@ -348,7 +348,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `owner_response` | 酒店对该条点评的回复。 |
 | `text_negative` | 点评里的负面部分。 |
 
-完整参数和字段：<https://everyinfra.com/booking-api/reviews?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+完整参数和字段：<https://everyinfra.com/booking-api/reviews?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=zh_fields_reviews>
 
 #### `prices`（价格与房型）
 
@@ -374,7 +374,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `meal_plan` | 餐食方案（含早/半食宿/全食宿等）。 |
 | `is_refundable` | 是否可免费取消。 |
 
-完整参数和字段：<https://everyinfra.com/booking-api/prices?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+完整参数和字段：<https://everyinfra.com/booking-api/prices?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=zh_fields_prices>
 
 ### 常见问题
 
@@ -384,11 +384,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=zh_faq>
 
 **能把 Booking 接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=zh_faq>。
 
 **用 Booking 数据要注意哪些合规问题？**
 
@@ -396,7 +396,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到 Booking 的哪些数据？**
 
-Booking 有 4 个能力：关键词搜索、主页或对象详情、评价、价格与房型。每个能力的参数和返回字段见平台页 <https://everyinfra.com/booking-api?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api>
+Booking 有 4 个能力：关键词搜索、主页或对象详情、评价、价格与房型。每个能力的参数和返回字段见平台页 <https://everyinfra.com/booking-api?utm_source=github&utm_medium=example_repo&utm_campaign=booking-api&utm_content=zh_faq>
 
 ### 实测记录
 
